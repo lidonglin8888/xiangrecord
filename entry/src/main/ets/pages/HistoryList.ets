@@ -293,15 +293,19 @@ struct HistoryList {
       .alignItems(HorizontalAlign.Center)
     } else {
       List() {
-        ForEach(this.filteredRecords, (record: PoopRecord) => {
-          RecordItem({
-            record: record,
-            asListItem: false,
-            showNotes: false,
-            showDeleteAction: false,
-            showShareAction: false
+        Repeat<PoopRecord>(this.filteredRecords)
+          .each((item: RepeatItem<PoopRecord>) => {
+            ListItem() {
+              RecordItem({
+                record: item.item,
+                asListItem: false,
+                showNotes: false,
+                showDeleteAction: false,
+                showShareAction: false
+              })
+            }
           })
-        })
+          .virtualScroll()
       }
       .width('100%')
       .layoutWeight(1)
